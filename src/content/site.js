@@ -392,7 +392,8 @@ export const site = {
       tokensPerPayment: 50,
       buttons: { pay: 'Pay for 50 tokens', tamper: 'Tamper with the signature', replay: 'Send the same payment again' },
       start: 'Start with a payment, then try to cheat.',
-      verified: 'Verified. The signatures match, so credit_purchase() adds 50 tokens and records this payment_id.',
+      // The first sentence of each result is shown in bold. Words in backticks are shown as code.
+      verified: 'Verified. The signatures match, so `credit_purchase()` adds 50 tokens and records this payment_id.',
       rejected: 'Rejected. The server recomputed the signature and it does not match. Nothing is credited; the wallet stays at {wallet} tokens.',
       ignored: 'Ignored. The signature is valid, but this payment_id is already recorded. The wallet stays at {wallet} tokens.',
       blocked: 'Your browser blocked the crypto API in this preview, so the demo can’t run here.',
@@ -521,6 +522,58 @@ export const site = {
 
   // Labels shown beside the mouse pointer over certain things (mouse only). There is NO ring around the pointer.
   cursorLabels: { open: 'Open', close: 'Close', drag: 'Drag', copy: 'Copy', next: 'Next', write: 'Write', demo: 'Demo', light: 'Light', about: 'About' },
+
+  // ------------------------------------------------------------------ INTERFACE WORDS
+  // Added during the build. The small words of the interface (page names, screen-reader labels,
+  // demo status lines), copied from the prototype so that no visible text is typed into a component.
+  // {name} in a string is replaced with a value when it is shown.
+  ui: {
+    pageNames: { '/': 'Home', '/about': 'About', '/work': 'Work', '/contact': 'Contact' },
+    brandLabel: 'Abhay Kumar Dwivedi, home',
+    mainNav: 'Main',
+    footerNav: 'Footer',
+    timeZoneLabel: 'IST',
+    // Shown in the footer only while the email is still the sample address.
+    sampleNote: 'Preview: the email address and the résumé link are samples until the real ones are added.',
+    linkNames: { github: 'GitHub', linkedin: 'LinkedIn', resume: 'Résumé' },
+    githubLabel: 'github.com/abhaykumardwivedi',
+    resumeLabel: 'PDF',
+    copySuffix: '· Copy',
+    notFound: { label: '404', heading: "This page doesn't exist.", link: 'Back to home', title: 'Not found · Abhay Kumar Dwivedi' },
+    about: { prevCard: 'Previous card', nextCard: 'Next card' },
+    work: {
+      jumpLabel: 'On this page',
+      tabsLabel: 'Parts of BrainBarter',
+      ragStep: 'Step {n}, {name}',
+      payment: { keys: ['order_id', 'payment_id', 'signature', 'wallet'], empty: 'not created yet', tokens: '{n} tokens' },
+      planner: {
+        day: 'Day {n}',
+        today: 'today',
+        status: { pending: 'Pending', done: 'Done', partial: 'Partial', skipped: 'Skipped', overdue: 'Overdue', moved: 'Moved' },
+        dayLabel: 'Day {n}: {topic}. {status}. Press to change.',
+        progress: '{done} of {total} days done',
+        streak: 'streak {n}',
+        onTrack: 'on track.',
+        behind: 'behind:',
+        behindText: 'two overdue days in a row are still pending. Time to re-plan.',
+        nothing: 'Nothing to move.',
+        nothingText: 'Every earlier day is either done or already re-planned.',
+        replanned: 'Re-planned.',
+        replannedText: '{n} unfinished {topics} moved into days {from} to {to}. Finished days were not touched. In the real app, Gemini writes the new plan.',
+        topicOne: 'topic',
+        topicMany: 'topics',
+      },
+      compare: {
+        canvasLabel: 'Illustration: a dark street on the left, and on the right the same street with each object coloured by its label',
+        rangeLabel: 'Move the divider between the night input and the labelled scene',
+        levelsLabel: 'How dark the input is',
+      },
+      method: { technical: 'Technical', plain: 'Plain words', label: 'Explanation style' },
+      stripLabel: 'Planned projects, scroll sideways',
+      toolCount: '{project} uses {n} of these.',
+    },
+    contact: { topicsLabel: 'What is it about?' },
+  },
 
   seo: {
     title: 'Abhay Kumar Dwivedi',

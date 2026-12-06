@@ -1,0 +1,28 @@
+/* Copied from prototype/parts/40-contact.html. */
+.ct-hero{padding:clamp(130px,15vw,200px) 0 clamp(60px,8vw,100px)}
+.ct-hero .lead{margin-top:clamp(22px,3vw,36px);max-width:660px;color:#c9c3b9}
+.comp{padding:clamp(80px,10vw,140px) 0}
+.cgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:start}
+.cgrid .sub{margin-top:18px;color:var(--ink2);max-width:420px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.msg{display:flex;flex-direction:column;gap:18px}
+.msg label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:500}
+.msg input,.msg textarea{font:inherit;font-weight:400;color:var(--night);background:#fbf9f5;border:1px solid var(--line);border-bottom-color:var(--night);padding:13px 14px;border-radius:0;width:100%;resize:vertical}
+.msg textarea{min-height:230px;line-height:1.55}
+.err{color:#9a2f18;font-size:15px;min-height:1.5em;font-weight:500}
+.msgbtns{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:14px;color:var(--ink3)}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+
+.direct{padding:clamp(90px,11vw,150px) 0 clamp(70px,8vw,110px)}
+.mail{display:block;font-size:clamp(32px,6.4vw,104px);line-height:1.02;letter-spacing:-.012em;overflow-wrap:anywhere;margin-top:10px}
+.mailrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lrows{margin-top:clamp(44px,6vw,84px)}
+.lrow{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:clamp(18px,2.4vw,30px) clamp(4px,2vw,24px);border-top:1px solid var(--dline);overflow:hidden;transition:color .3s .05s}
+.lrow:last-child{border-bottom:1px solid var(--dline)}
+.lrow>*{position:relative;z-index:1}
+.lrow .fill{position:absolute;inset:0;z-index:0;background:var(--paper);transform:scaleY(0);transition:transform .5s var(--e)}
+.lrow.hov{color:var(--night)}.lrow.hov .fill{transform:scaleY(1)}
+.lrow .t{font-size:clamp(34px,4.6vw,64px);line-height:1;transition:translate .5s var(--eo)}
+.lrow.hov .t{translate:14px 0}
+.lrow .u{font-size:16px;opacity:.78;text-align:right}

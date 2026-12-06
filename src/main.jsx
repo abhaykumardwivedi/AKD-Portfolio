@@ -10,8 +10,15 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 
+// All the CSS is small (under 10 KB compressed), so it loads at once. Then a page never
+// appears without its styles during a page change.
 import './styles/tokens.css';
 import './styles/base.css';
+import './styles/chrome.css';
+import './styles/home.css';
+import './styles/about.css';
+import './styles/work.css';
+import './styles/contact.css';
 
 import App from './App.jsx';
 

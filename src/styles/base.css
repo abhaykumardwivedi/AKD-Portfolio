@@ -1,13 +1,52 @@
-/* Milestone 0 holds only the page background and body font.
-   The rest of the prototype's base styles move here in Milestone 1. */
-html,
-body {
-  margin: 0;
-  background: var(--night);
-}
+/* Copied from prototype/parts/00-head.html. Resets, type helpers, buttons, links and the reveal-on-scroll rules. */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--night)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font:17px/1.6 Inter,system-ui,sans-serif;color:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+img{max-width:100%}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.serif em{font-style:italic}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,20px)}
+.lbl{font-size:14px;color:var(--mute)}
+.paper{background:var(--paper);color:var(--night);position:relative}
+.paper .lbl{color:var(--ink3)}
+.huge{font-size:clamp(60px,10.6vw,164px);line-height:.94;letter-spacing:-.015em}
+.huge em,.h2 em,.big em{color:var(--warm)}
+.paper .h2 em{color:inherit}
+.h2{font-size:clamp(40px,5.2vw,76px);line-height:1.02;letter-spacing:-.01em}
+.lead{font-size:clamp(19px,1.75vw,24px);line-height:1.45}
+.lk{display:inline-flex;align-items:baseline;gap:8px;border-bottom:1px solid currentColor;padding-bottom:3px;font-weight:500;cursor:pointer}
+.lk i{font-style:normal;display:inline-block;transition:translate .4s var(--eo)}
+.lk:hover i{translate:4px -2px}
+.mag{display:inline-flex;will-change:transform}
+.btn{--f:var(--paper);--ft:var(--night);display:inline-flex;align-items:center;gap:10px;border:1px solid currentColor;padding:14px 22px;font-weight:500;font-size:16px;line-height:1.2;background:linear-gradient(var(--f),var(--f)) no-repeat 50% 100%/100% 0;transition:background-size .45s var(--e),color .3s .05s,border-color .3s}
+.btn:hover,.btn[aria-pressed=true]{background-size:100% 100%;color:var(--ft);border-color:var(--f)}
+.paper .btn{--f:var(--night);--ft:var(--paper)}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45}
+.st.live::before{background:#3f9d5f;opacity:1;box-shadow:0 0 0 0 rgba(63,157,95,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(63,157,95,0)}100%{box-shadow:0 0 0 0 rgba(63,157,95,0)}}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--warm);outline-offset:4px}
+.paper a:focus-visible,.paper button:focus-visible,.paper input:focus-visible,.paper textarea:focus-visible{outline-color:var(--night)}
+h1[tabindex="-1"]:focus{outline:none}
 
-body {
-  font: 17px/1.6 Inter, system-ui, sans-serif;
-  color: var(--paper);
-  -webkit-font-smoothing: antialiased;
-}
+/* reveal on scroll. The prototype added a class "in"; here useReveal sets a data-in attribute instead,
+   because React rewrites className on re-render (an accordion opening, for example) and would wipe the class. */
+.js [data-rv]{opacity:0;translate:0 28px;transition:opacity .9s var(--eo) var(--d,0s),translate 1s var(--eo) var(--d,0s)}
+.js [data-rv][data-in]{opacity:1;translate:none}
+.js [data-rv=w]{opacity:1;translate:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block}
+.js [data-rv=w] .w>span{translate:0 112%;transition:translate .85s var(--eo);transition-delay:calc(var(--i,0)*26ms)}
+.js [data-rv=w][data-in] .w>span{translate:none}
+
+
+/* The page sits above the smoke canvas (z-index 0), so the smoke shows only through dark sections. */
+.view{position:relative;z-index:1}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

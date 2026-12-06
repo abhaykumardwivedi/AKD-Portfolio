@@ -59,7 +59,7 @@ Re-run it only if the photo, the name or the role changes. The favicon is `publi
 npx lighthouse http://localhost:4173/work --form-factor=mobile --view
 ```
 
-`docs/HOW_IT_WORKS.md` is a plain-English tour of the code.
+`docs/HOW_IT_WORKS.md` is a plain-English tour of the code. `docs/LAUNCH.md` lists what is left before launch, and the steps.
 
 ## Deployment
 

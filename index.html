@@ -5,8 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Abhay Kumar Dwivedi</title>
     <meta name="theme-color" content="#0c0c0d" />
-    <!-- The hero photo is the largest thing on the first screen, so the browser starts fetching it before any JavaScript runs. -->
-    <link rel="preload" as="image" href="/images/abhay.webp" imagesrcset="/images/abhay-sm.webp 623w, /images/abhay.webp 1118w" imagesizes="(max-width:760px) 45vh, 52vh" fetchpriority="high" />
+    <!-- The hero photo is the largest thing on Home's first screen, so the browser starts fetching it before the main script runs.
+         It is added by a script, not a plain <link>, because this one file serves every address and the photo is only on Home. -->
+    <script>
+      if ((location.pathname.replace(/\/+$/, '') || '/') === '/') {
+        const l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'image'; l.href = '/images/abhay.webp'; l.fetchPriority = 'high';
+        l.imageSrcset = '/images/abhay-sm.webp 623w, /images/abhay.webp 1118w';
+        l.imageSizes = '(max-width:760px) 45vh, 52vh';
+        document.head.appendChild(l);
+      }
+    </script>
     <!-- Marks that JavaScript is running, so the CSS can hide things that will be revealed by a script (same trick as the prototype). -->
     <script>document.documentElement.classList.add('js')</script>
   </head>

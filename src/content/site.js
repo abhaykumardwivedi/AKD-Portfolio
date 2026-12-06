@@ -17,6 +17,7 @@ export const site = {
     city: 'Mathura, India',
     timeZone: 'Asia/Kolkata', // used for the small live clock (hero and footer only)
     photoAlt: 'Abhay Kumar Dwivedi, arms crossed, in a navy shirt',
+    university: 'GLA University, Mathura', // used in the search-engine data (JSON-LD) in index.html
   },
 
   links: {
@@ -529,7 +530,7 @@ export const site = {
   // {name} in a string is replaced with a value when it is shown.
   ui: {
     pageNames: { '/': 'Home', '/about': 'About', '/work': 'Work', '/contact': 'Contact' },
-    brandLabel: 'Abhay Kumar Dwivedi, home',
+    brandLabel: 'AKD, Abhay Kumar Dwivedi, home', // starts with the visible letters, so voice control ("click AKD") finds it
     mainNav: 'Main',
     footerNav: 'Footer',
     timeZoneLabel: 'IST',
@@ -576,6 +577,10 @@ export const site = {
   },
 
   seo: {
+    // SAMPLE: the address the site lives at. Replace it after the first deploy (or after adding a custom domain).
+    // The canonical link, the share-image tags, sitemap.xml and robots.txt are all built from this one line.
+    url: 'https://akd-portfolio.vercel.app',
+    shareImageAlt: 'Abhay Kumar Dwivedi, full-stack and GenAI engineer',
     title: 'Abhay Kumar Dwivedi',
     description: 'Abhay Kumar Dwivedi is a final-year computer science student at GLA University who builds full-stack web apps and GenAI features. See BrainBarter, his research on low-light segmentation and what he is building next.',
     pageTitles: { '/': 'Abhay Kumar Dwivedi', '/about': 'About · Abhay Kumar Dwivedi', '/work': 'Work · Abhay Kumar Dwivedi', '/contact': 'Contact · Abhay Kumar Dwivedi' },

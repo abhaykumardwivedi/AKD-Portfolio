@@ -34,6 +34,33 @@ Checked with `npm view <package> version` on 7 December 2026. They are pinned ex
 
 `package.json` asks for Node 24 or newer, so the current LTS and the previous one both work.
 
+## Search engines and link previews
+
+`npm run build` writes these from `src/content/site.js` (see `seoFiles()` in `vite.config.js`):
+
+- the meta description, the canonical link, the Open Graph and Twitter tags, and one JSON-LD `Person` block, all in `index.html`;
+- `sitemap.xml` (the four pages) and `robots.txt` (everything allowed).
+
+They all use `site.seo.url`. **After the first deploy, or after adding a custom domain, change that one line and rebuild.**
+
+The share image `public/og.jpg` (1200 × 630) is made from `assets-source/abhay-cutout-master.png`:
+
+```bash
+node scripts/make-og.mjs   # needs Google Chrome installed; set CHROME=/path/to/chrome if it is not found
+```
+
+Re-run it only if the photo, the name or the role changes. The favicon is `public/favicon.svg`.
+
+## Quality reports
+
+`docs/lighthouse/` holds the Lighthouse reports (phone profile) for the four pages. To run Lighthouse again, start `npm run preview`, then:
+
+```bash
+npx lighthouse http://localhost:4173/work --form-factor=mobile --view
+```
+
+`docs/HOW_IT_WORKS.md` is a plain-English tour of the code.
+
 ## Deployment
 
 Vercel builds the site from the `main` branch with `npm run build` and serves `dist/`.

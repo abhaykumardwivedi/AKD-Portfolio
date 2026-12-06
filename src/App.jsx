@@ -45,6 +45,8 @@ export default function App() {
       <PageWipe wipeRef={wipeRef} labelRef={labelRef} />
       <Toast />
       <Header />
+      {/* The footer waits with the page: if it were drawn first, the page arriving
+          a moment later would push it down the screen (a layout shift). */}
       <Suspense fallback={null}>
         <Routes location={shown}>
           <Route path="/" element={<Home />} />
@@ -53,8 +55,8 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <Footer />
       </Suspense>
-      <Footer />
     </>
   );
 }

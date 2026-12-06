@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { site } from '../../content/site.js';
 import { reduceMotion } from '../../lib/env.js';
+import { setPageMeta } from '../../lib/pageMeta.js';
 import { relayout, toEl } from '../../lib/scroll.js';
 import { getStage, heroLoaded, setStage } from '../../lib/stage.js';
 
@@ -27,7 +28,7 @@ export default function Loader() {
   const [gone, setGone] = useState(reduceMotion);
 
   useEffect(() => {
-    document.title = site.seo.pageTitles[getStage().path] || site.ui.notFound.title;
+    setPageMeta(getStage().path);
     if (reduceMotion) {
       startPage();
       return;

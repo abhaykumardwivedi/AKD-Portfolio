@@ -19,6 +19,9 @@ export default function CompareSlider() {
   useEffect(() => {
     const draw = createNightScene(canvasRef.current);
     redrawRef.current = () => {
+      // When the page is leaving, React clears the refs a moment before this effect's cleanup
+      // disconnects the observer; a resize notice that arrives in between must do nothing.
+      if (!rangeRef.current || !handleRef.current) return;
       const x = draw(+rangeRef.current.value, levelRef.current);
       handleRef.current.style.left = x + 'px';
     };

@@ -4,7 +4,8 @@
 .case{padding:clamp(80px,10vw,140px) 0}
 .ch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px clamp(16px,3vw,40px);align-items:end;padding-bottom:clamp(22px,3vw,36px);border-bottom:1px solid var(--night)}
 .case.dk .ch{border-color:#4a4642}
-.cno{font-size:clamp(22px,2.4vw,32px);opacity:.55;padding-bottom:.45em}
+/* Opacity .6, not the prototype's .55: at phone sizes the number is under 24px, and .55 gave a contrast of 4.15 : 1 (4.5 needed). */
+.cno{font-size:clamp(22px,2.4vw,32px);opacity:.6;padding-bottom:.45em}
 .ct{font-size:clamp(50px,8.4vw,128px);line-height:.92;letter-spacing:-.012em}
 .cmeta{display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding-bottom:.4em;font-size:16px}
 .cintro{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);margin-top:clamp(30px,4vw,56px)}

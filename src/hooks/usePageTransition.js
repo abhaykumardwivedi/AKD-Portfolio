@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { site } from '../content/site.js';
 import { reduceMotion, sleep } from '../lib/env.js';
+import { setPageMeta } from '../lib/pageMeta.js';
 import { preloadPage } from '../lib/pages.js';
 import { relayout, toEl, toTop } from '../lib/scroll.js';
 import { getStage, normalisePath, setStage, takeOrigin, waitMounted } from '../lib/stage.js';
@@ -111,9 +112,9 @@ export function usePageTransition(wipeRef, labelRef) {
   return shown;
 }
 
-// After the new page is in place: title, scroll position and keyboard focus.
+// After the new page is in place: title and canonical link, scroll position and keyboard focus.
 function afterSwap(target, path) {
-  document.title = site.seo.pageTitles[path] || site.ui.notFound.title;
+  setPageMeta(path);
   relayout();
   toTop(true);
   const id = target.hash && decodeURIComponent(target.hash.slice(1));

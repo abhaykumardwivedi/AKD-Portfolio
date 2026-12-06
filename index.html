@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abhay Kumar Dwivedi</title>
+    <meta name="theme-color" content="#0c0c0d" />
+    <!-- The hero photo is the largest thing on the first screen, so the browser starts fetching it before any JavaScript runs. -->
+    <link rel="preload" as="image" href="/images/abhay.webp" imagesrcset="/images/abhay-sm.webp 623w, /images/abhay.webp 1118w" imagesizes="(max-width:760px) 45vh, 52vh" fetchpriority="high" />
+    <!-- Marks that JavaScript is running, so the CSS can hide things that will be revealed by a script (same trick as the prototype). -->
+    <script>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

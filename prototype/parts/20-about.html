@@ -1,0 +1,110 @@
+
+<!-- ============================== ABOUT ============================== -->
+<style>
+.ab-hero{padding:clamp(130px,15vw,200px) 0 clamp(70px,9vw,120px)}
+.ab-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,80px);align-items:end}
+.ab-grid .lead{margin-top:clamp(24px,3vw,40px);max-width:640px}
+.ab-grid .body{margin-top:18px;max-width:600px;color:#c9c3b9}
+.torch{position:relative;aspect-ratio:4/5;overflow:hidden;background:#151413}
+.torch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.t-dim{filter:grayscale(1) brightness(.4) contrast(1.15)}
+.t-lit{-webkit-mask-image:radial-gradient(circle var(--tr,150px) at var(--tx,50%) var(--ty,36%),#000 0,#000 38%,transparent 100%);mask-image:radial-gradient(circle var(--tr,150px) at var(--tx,50%) var(--ty,36%),#000 0,#000 38%,transparent 100%)}
+.torch figcaption{position:absolute;left:14px;bottom:12px;font-size:14px;color:#e2dcd2;text-shadow:0 1px 10px #000}
+@media(hover:none){.t-lit{-webkit-mask-image:none;mask-image:none}.torch figcaption{display:none}}
+@media(max-width:820px){.ab-grid{grid-template-columns:1fr}.torch{max-width:420px}}
+
+.fsec{padding:clamp(90px,11vw,160px) 0}
+.fgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.fgrid .sub{margin-top:18px;color:var(--ink2);max-width:380px}
+.deck-ctl{display:flex;align-items:center;gap:16px;margin-top:28px;font-variant-numeric:tabular-nums}
+.rb{width:48px;height:48px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:18px;transition:background .3s,color .3s}
+.rb:hover{background:var(--night);color:var(--paper)}
+.deck{position:relative;height:clamp(310px,34vw,400px);user-select:none;-webkit-user-select:none}
+.card{position:absolute;inset:0 clamp(26px,5vw,70px) 44px 0;padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;justify-content:space-between;background:var(--night);color:var(--paper);transition:transform .6s var(--eo),opacity .4s;will-change:transform;cursor:grab;touch-action:pan-y;box-shadow:0 14px 40px rgba(12,12,13,.16)}
+.card.drag{transition:none;cursor:grabbing}
+.card.c1{background:var(--warm);color:var(--night)}
+.card.c2{background:#fbf9f5;color:var(--night)}
+.card .k{font-size:14px;display:flex;justify-content:space-between;opacity:.75}
+.card .v{font-size:clamp(30px,3.6vw,50px);line-height:1.05}
+.card .d{font-size:16px;opacity:.85;max-width:420px;margin-top:10px}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr}}
+
+.xps{padding:clamp(90px,11vw,160px) 0}
+.xps .sh2{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:clamp(28px,4vw,48px)}
+.xps .sh2 p{color:var(--mute);max-width:380px;margin-bottom:8px}
+.xps .proj{border-color:var(--dline)}
+.xps .ph{grid-template-columns:minmax(0,1fr) auto auto}
+.xps .ph .fill{background:var(--paper)}
+.xps .ph.hov{color:var(--night)}
+.xps .ph .t{font-size:clamp(30px,3.9vw,58px)}
+.xps .ph .meta b{font-weight:500;font-size:17px}
+.xps .ph .meta span{opacity:.72}
+.xps .pin .sum{color:#d8d3cc}
+.xps .pts li{border-color:var(--dline)}
+.xps .pts li::before{color:var(--mute)}
+@media(max-width:820px){.xps .ph{grid-template-columns:minmax(0,1fr) auto}}
+</style>
+
+<main class="view" id="v-about" data-view="about" hidden>
+
+<section class="ab-hero" data-smoke><div class="wrap ab-grid">
+<div>
+<p class="lbl" data-rv>About</p>
+<h1 class="serif huge" tabindex="-1" data-rv="w">Hello, I'm <em>Abhay.</em></h1>
+<p class="lead" data-rv style="--d:.25s">I'm a final-year computer science student at GLA University, Mathura. I build full-stack web apps and the AI features inside them.</p>
+<p class="body" data-rv style="--d:.35s">I like the parts of a product people never see but always depend on: search that finds the right passage, payments that never credit twice, and data only its owner can read. My rule for everything I build is simple: I should be able to explain every line of it.</p>
+<p class="body" data-rv style="--d:.45s">Outside the code I manage client projects at PrimeCraft Media, lead incubation and innovation at GLA's Entrepreneurship Cell, and look after the finances of TEDxGLAU.</p>
+</div>
+<figure class="torch" id="torch" data-rv style="--d:.2s" data-cur="Light">
+<img class="t-dim" src="abhay-about.webp" alt="" width="960" height="1200" loading="lazy" decoding="async">
+<img class="t-lit" src="abhay-about.webp" alt="Abhay Kumar Dwivedi in a navy shirt, in a photo studio" width="960" height="1200" loading="lazy" decoding="async">
+<figcaption>Move the light.</figcaption>
+</figure>
+</div></section>
+
+<section class="paper fsec"><div class="wrap fgrid">
+<div data-rv>
+<h2 class="serif h2">A few facts, one card at a time.</h2>
+<p class="sub">Drag the top card away, or use the arrows.</p>
+<div class="deck-ctl"><button class="rb" id="dPrev" aria-label="Previous card">←</button><span id="dCount">1 / 8</span><button class="rb" id="dNext" aria-label="Next card">→</button></div>
+</div>
+<div class="deck" id="deck" data-rv style="--d:.15s" data-cur="Drag"></div>
+</div></section>
+
+<section class="xps" data-smoke><div class="wrap" data-acc>
+<div class="sh2" data-rv><h2 class="serif h2">Outside the code</h2><p>Leading teams, managing client work and helping run events. Open a row.</p></div>
+
+<article class="proj" data-rv>
+<h3><button class="ph dir" aria-expanded="false" aria-controls="xb-pm" data-cur="Open"><span class="fill"></span><span class="t serif">Project Manager</span><span class="meta"><b>PrimeCraft Media</b><span>Jun 2025 to present · Remote</span></span><span class="pm" aria-hidden="true"></span></button></h3>
+<div class="pb" id="xb-pm"><div><div class="pin" inert>
+<p class="sum">I run content production for several clients from start to finish, and keep the editors, the creative team and the client moving in the same direction.</p>
+<ul class="pts"><li>Plan timelines and deliverables, and check quality before anything goes out</li><li>Gather requirements from clients and keep them updated</li><li>Manage revisions, feedback rounds and final approvals</li></ul>
+</div></div></div>
+</article>
+
+<article class="proj" data-rv>
+<h3><button class="ph dir" aria-expanded="false" aria-controls="xb-ec" data-cur="Open"><span class="fill"></span><span class="t serif">Vice President, Incubation and Innovation</span><span class="meta"><b>Entrepreneurship Cell, GLA University</b><span>May 2025 to present · Mathura</span></span><span class="pm" aria-hidden="true"></span></button></h3>
+<div class="pb" id="xb-ec"><div><div class="pin" inert>
+<p class="sum">I lead the team that works with student startups. We incubate them, help them find their market and work out what they need to grow.</p>
+<ul class="pts"><li>Run pre-incubation training, workshops and mentorship programmes</li><li>Before this: Head of Data Analysis and MIS (management information systems), Oct 2024 to May 2025</li><li>Started on the E-Cell data team in Nov 2023</li></ul>
+</div></div></div>
+</article>
+
+<article class="proj" data-rv>
+<h3><button class="ph dir" aria-expanded="false" aria-controls="xb-tx" data-cur="Open"><span class="fill"></span><span class="t serif">Finance Lead</span><span class="meta"><b>TEDxGLAU</b><span>Aug 2024 to present · Mathura</span></span><span class="pm" aria-hidden="true"></span></button></h3>
+<div class="pb" id="xb-tx"><div><div class="pin" inert>
+<p class="sum">I'm on the organising team of TEDxGLAU, the TEDx event at GLA University, and I look after its finances.</p>
+</div></div></div>
+</article>
+
+<article class="proj" data-rv>
+<h3><button class="ph dir" aria-expanded="false" aria-controls="xb-ap" data-cur="Open"><span class="fill"></span><span class="t serif">Campus Ambassador</span><span class="meta"><b>After Passout</b><span>2024 to present</span></span><span class="pm" aria-hidden="true"></span></button></h3>
+<div class="pb" id="xb-ap"><div><div class="pin" inert>
+<p class="sum">I support the company's campus outreach and marketing.</p>
+</div></div></div>
+</article>
+</div></section>
+
+<a class="next dir" href="#work" data-go="work" data-smoke data-cur="Next"><span class="fill"></span><span class="wrap"><span><span class="lbl">Next page</span><br><span class="n serif">Work</span></span><span class="a serif" aria-hidden="true">↗</span></span></a>
+
+</main>

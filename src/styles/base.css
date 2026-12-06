@@ -1,0 +1,13 @@
+/* Milestone 0 holds only the page background and body font.
+   The rest of the prototype's base styles move here in Milestone 1. */
+html,
+body {
+  margin: 0;
+  background: var(--night);
+}
+
+body {
+  font: 17px/1.6 Inter, system-ui, sans-serif;
+  color: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,75 @@
+
+<!-- ============================== CONTACT ============================== -->
+<style>
+.ct-hero{padding:clamp(130px,15vw,200px) 0 clamp(60px,8vw,100px)}
+.ct-hero .lead{margin-top:clamp(22px,3vw,36px);max-width:660px;color:#c9c3b9}
+.comp{padding:clamp(80px,10vw,140px) 0}
+.cgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:start}
+.cgrid .sub{margin-top:18px;color:var(--ink2);max-width:420px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.msg{display:flex;flex-direction:column;gap:18px}
+.msg label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:500}
+.msg input,.msg textarea{font:inherit;font-weight:400;color:var(--night);background:#fbf9f5;border:1px solid var(--line);border-bottom-color:var(--night);padding:13px 14px;border-radius:0;width:100%;resize:vertical}
+.msg textarea{min-height:230px;line-height:1.55}
+.err{color:#9a2f18;font-size:15px;min-height:1.5em;font-weight:500}
+.msgbtns{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:14px;color:var(--ink3)}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+
+.direct{padding:clamp(90px,11vw,150px) 0 clamp(70px,8vw,110px)}
+.mail{display:block;font-size:clamp(32px,6.4vw,104px);line-height:1.02;letter-spacing:-.012em;overflow-wrap:anywhere;margin-top:10px}
+.mailrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lrows{margin-top:clamp(44px,6vw,84px)}
+.lrow{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:clamp(18px,2.4vw,30px) clamp(4px,2vw,24px);border-top:1px solid var(--dline);overflow:hidden;transition:color .3s .05s}
+.lrow:last-child{border-bottom:1px solid var(--dline)}
+.lrow>*{position:relative;z-index:1}
+.lrow .fill{position:absolute;inset:0;z-index:0;background:var(--paper);transform:scaleY(0);transition:transform .5s var(--e)}
+.lrow.hov{color:var(--night)}.lrow.hov .fill{transform:scaleY(1)}
+.lrow .t{font-size:clamp(34px,4.6vw,64px);line-height:1;transition:translate .5s var(--eo)}
+.lrow.hov .t{translate:14px 0}
+.lrow .u{font-size:16px;opacity:.78;text-align:right}
+</style>
+
+<main class="view" id="v-contact" data-view="contact" hidden>
+
+<section class="ct-hero" data-smoke><div class="wrap">
+<p class="lbl" data-rv>Contact</p>
+<h1 class="serif huge" tabindex="-1" data-rv="w">Let's <em>talk.</em></h1>
+<p class="lead" data-rv style="--d:.25s">I'm open to software engineering, full-stack and GenAI roles. I'm also happy to hear about a good project, or to collaborate on an idea you're building.</p>
+</div></section>
+
+<section class="paper comp"><div class="wrap cgrid">
+<div data-rv>
+<h2 class="serif h2">Start the message here.</h2>
+<p class="sub">Pick what it's about and I'll draft the first lines. Edit them, then send from your own email app.</p>
+<div class="chips" id="chips" role="group" aria-label="What is it about?"><button class="btn" aria-pressed="false">A full-time role</button><button class="btn" aria-pressed="false">A project</button><button class="btn" aria-pressed="false">Just hello</button></div>
+</div>
+<form class="msg" id="msg" novalidate data-rv style="--d:.15s" onsubmit="return false">
+<label>Your name<input id="mName" name="name" autocomplete="name" placeholder="Name and company"></label>
+<label>Message<textarea id="mBody" name="message" placeholder="Pick a topic, or just start writing."></textarea></label>
+<p class="err" id="mErr" role="alert"></p>
+<div class="msgbtns"><button type="button" class="btn" id="mCopy" data-cur="Copy">Copy message</button><a class="btn" id="mMail" href="mailto:abhay@example.com">Open in my email app <span aria-hidden="true">↗</span></a></div>
+<p class="note">Nothing is sent from this page. The button opens your own email app with the message filled in.</p>
+</form>
+</div></section>
+
+<section class="direct" data-smoke><div class="wrap">
+<p class="lbl" data-rv>Or write to me directly</p>
+<a class="mail serif" href="mailto:abhay@example.com" data-rv>abhay@example.com</a>
+<div class="mailrow" data-rv style="--d:.1s"><button class="btn copy" data-copy="abhay@example.com" data-cur="Copy">Copy email</button></div>
+<div class="lrows" data-rv style="--d:.15s">
+<a class="lrow dir" href="https://github.com/abhaykumardwivedi" target="_blank" rel="noopener" data-cur="Open"><span class="fill"></span><span class="t serif">GitHub</span><span class="u">github.com/abhaykumardwivedi ↗</span></a>
+<a class="lrow dir" href="https://www.linkedin.com/in/abhay-kumar-dwivedi-9a6ba7295/" target="_blank" rel="noopener" data-cur="Open"><span class="fill"></span><span class="t serif">LinkedIn</span><span class="u">in/abhay-kumar-dwivedi ↗</span></a>
+<a class="lrow dir" href="#" data-sample data-cur="Open"><span class="fill"></span><span class="t serif">Résumé</span><span class="u">PDF ↗</span></a>
+</div>
+</div></section>
+
+</main>
+
+<footer class="ft"><div class="wrap">
+<span>© 2026 Abhay Kumar Dwivedi</span>
+<span>Mathura, <span class="clock">--:--</span> IST</span>
+<nav aria-label="Footer"><a class="ul" href="#home" data-go="home">Home</a><a class="ul" href="#about" data-go="about">About</a><a class="ul" href="#work" data-go="work">Work</a><a class="ul" href="#contact" data-go="contact">Contact</a></nav>
+<button class="ul" id="top" style="color:var(--paper)">Back to top ↑</button>
+<p class="note">Preview: the email address and the résumé link are samples until the real ones are added.</p>
+</div></footer>

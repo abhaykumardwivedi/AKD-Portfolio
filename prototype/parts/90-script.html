@@ -1,0 +1,382 @@
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const EMAIL='abhay@example.com';
+const tween=(d,fn,ease,done)=>{const t0=performance.now();(function f(n){const k=clamp((n-t0)/d,0,1);fn(ease?ease(k):k);k<1?requestAnimationFrame(f):done&&done()})(t0)};
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+/* ---------- smooth scrolling ---------- */
+let lenis=null;
+if(window.Lenis&&!reduce){try{lenis=new Lenis({lerp:.11})}catch(e){lenis=null}}
+const relayout=()=>{if(lenis)lenis.resize()};
+const toTop=imm=>{if(lenis)lenis.scrollTo(0,{immediate:!!imm,force:true});else window.scrollTo({top:0,behavior:imm||reduce?'auto':'smooth'})};
+const toEl=(el,imm)=>{if(!el)return;if(lenis)lenis.scrollTo(el,{offset:-64,immediate:!!imm,force:true});else window.scrollTo({top:el.getBoundingClientRect().top+scrollY-64,behavior:imm||reduce?'auto':'smooth'})};
+try{history.scrollRestoration='manual'}catch(e){}
+
+/* ---------- small helpers: toast, copy, clock ---------- */
+const toastEl=$('#toast');let toastT;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2400)};
+const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e2){return false}}};
+const clock=()=>{let t='';try{t=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'})}catch(e){}$$('.clock').forEach(e=>e.textContent=t||'--:--')};
+clock();setInterval(clock,20000);
+
+/* ---------- reveal on scroll ---------- */
+function split(el){
+  if(el.dataset.split)return;el.dataset.split='1';let i=0;
+  const unit=()=>{const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.style.setProperty('--i',i++);w.appendChild(s);return[w,s]};
+  const walk=node=>{[...node.childNodes].forEach(n=>{
+    if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p))f.appendChild(document.createTextNode(' '));else{const[w,s]=unit();s.textContent=p;f.appendChild(w)}});n.replaceWith(f)}
+    else if(n.nodeType===1){if(n.tagName==='BR')return;if(n.tagName==='BUTTON'){const[w,s]=unit();n.replaceWith(w);s.appendChild(n)}else walk(n)}
+  })};
+  walk(el);
+}
+const io=('IntersectionObserver'in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -5% 0px'}):null;
+const disarm=v=>$$('[data-rv]',v).forEach(el=>{if(el.dataset.rv==='w')split(el);el.classList.remove('in')});
+const arm=v=>$$('[data-rv]',v).forEach(el=>{io?io.observe(el):el.classList.add('in')});
+
+/* ---------- views and page changes ---------- */
+const views={home:$('#v-home'),about:$('#v-about'),work:$('#v-work'),contact:$('#v-contact')};
+const names={home:'Home',about:'About',work:'Work',contact:'Contact'};
+const hd=$('.hd'),hero=$('#hero'),heroBg=$('#heroBg'),wipe=$('#wipe'),wipeT=$('#wipeT'),brand=$('#brand');
+const onShow={};
+let cur=null,busy=false;
+const routeOf=()=>{const h=location.hash.slice(1);return views[h]?h:'home'};
+function show(name,to,focus){
+  cur=name;
+  for(const k in views)views[k].hidden=k!==name;
+  document.title=name==='home'?'Abhay Kumar Dwivedi':names[name]+' · Abhay Kumar Dwivedi';
+  $$('.hd nav a,.ft nav a').forEach(a=>{a.dataset.go===name?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  hd.classList.remove('hide');hero.classList.remove('go');heroBg.classList.remove('go');heroBg.hidden=name!=='home';
+  disarm(views[name]);relayout();toTop(true);
+  if(onShow[name])onShow[name]();
+  const target=to&&document.getElementById(to);
+  if(target)requestAnimationFrame(()=>{relayout();toEl(target,true)});
+  if(focus){const h=$('h1',views[name]);if(h)try{h.focus({preventScroll:true})}catch(e){}}
+}
+const enter=()=>{arm(views[cur]);if(cur==='home'){hero.classList.add('go');heroBg.classList.add('go')}};
+async function go(name,o={}){
+  if(busy||!views[name])return;
+  if(name===cur){o.to?toEl(document.getElementById(o.to)):toTop(false);return}
+  busy=true;
+  const setHash=()=>{if(routeOf()!==name)location.hash=name};
+  if(reduce||!wipe.animate){setHash();show(name,o.to,true);enter();busy=false;return}
+  const x=o.x||innerWidth/2,y=o.y||innerHeight/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+4;
+  wipeT.textContent=names[name];wipe.classList.add('show');
+  const a=wipe.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:640,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'});
+  const t=wipeT.animate([{opacity:0,transform:'translateY(46px)'},{opacity:1,transform:'none'}],{duration:520,delay:200,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+  try{await a.finished}catch(e){}
+  setHash();show(name,o.to,true);
+  await new Promise(r=>setTimeout(r,170));
+  const b=wipe.animate([{transform:'translateY(0)'},{transform:'translateY(-101%)'}],{duration:720,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'});
+  setTimeout(enter,260);
+  try{await b.finished}catch(e){}
+  wipe.classList.remove('show');a.cancel();b.cancel();t.cancel();
+  busy=false;
+  const r=routeOf();if(r!==cur)go(r);
+}
+addEventListener('hashchange',()=>{const r=routeOf();if(r!==cur&&!busy)go(r)});
+document.addEventListener('click',e=>{
+  const t=e.target;if(!t.closest)return;
+  const g=t.closest('[data-go]');
+  if(g){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();go(g.dataset.go,{x:e.clientX,y:e.clientY,to:g.dataset.to});return}
+  const j=t.closest('[data-to]');if(j){toEl(document.getElementById(j.dataset.to));return}
+  const s=t.closest('[data-sample]');if(s){e.preventDefault();toast('Sample link for now. The real one goes here.');return}
+  const c=t.closest('[data-copy]');if(c){copyText(c.dataset.copy).then(ok=>toast(ok?'Email address copied':'Copy was blocked here: '+c.dataset.copy))}
+});
+$('#top').addEventListener('click',()=>toTop(false));
+
+/* ---------- header, progress bar ---------- */
+const prog=$('#prog');let lastY=0;
+addEventListener('scroll',()=>{const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;prog.style.setProperty('--p',max>0?clamp(y/max,0,1):0);if(Math.abs(y-lastY)>6){hd.classList.toggle('hide',y>lastY&&y>140);lastY=y}},{passive:true});
+const abc='abcdefghijklmnopqrstuvwxyz';
+$$('.scr').forEach(el=>{const txt=el.textContent;let id;el.setAttribute('aria-label',txt);
+  el.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||reduce)return;el.style.width=el.offsetWidth+'px';let f=0;clearInterval(id);
+    id=setInterval(()=>{f++;el.textContent=txt.split('').map((ch,i)=>{if(i<f/2)return ch;const r=abc[Math.random()*26|0];return i?r:r.toUpperCase()}).join('');if(f/2>=txt.length){clearInterval(id);el.textContent=txt;el.style.width=''}},34)})});
+
+/* ---------- cursor ring, magnetic links, direction-aware fills ---------- */
+const curEl=$('#cur'),curT=$('span',curEl);let mx=0,my=0,cx=0,cy=0,seen=false;
+if(fine){
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;if(!seen){seen=true;cx=mx;cy=my;curEl.classList.add('on')}},{passive:true});
+  document.addEventListener('pointerover',e=>{const t=e.target.closest?e.target.closest('[data-cur]'):null;
+    if(t){curT.textContent=t.dataset.cur;curEl.classList.add('lab')}else curEl.classList.remove('lab')});
+  document.documentElement.addEventListener('mouseleave',()=>curEl.classList.remove('on'));
+  document.documentElement.addEventListener('mouseenter',()=>{if(seen)curEl.classList.add('on')});
+  if(!reduce)$$('.mag').forEach(m=>{
+    m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();m.style.transition='transform .15s';m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});
+    m.addEventListener('pointerleave',()=>{m.style.transition='transform .6s cubic-bezier(.22,1,.36,1)';m.style.transform=''})});
+}
+$$('.dir').forEach(el=>{const f=$('.fill',el);
+  const set=(e,on)=>{const r=el.getBoundingClientRect();f.style.transformOrigin=(e.clientY-r.top<r.height/2)?'50% 0':'50% 100%';el.classList.toggle('hov',on)};
+  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')set(e,true)});
+  el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')set(e,false)})});
+
+/* ---------- smoke: light grey puffs behind the content, on dark sections only ---------- */
+const smoke=(()=>{
+  const c=$('#smoke'),off={emit(){},frame(){}};
+  if(reduce||!c.getContext)return off;
+  const x=c.getContext('2d');if(!x)return off;
+  const S=.5,low=(navigator.hardwareConcurrency||4)<=2||(navigator.deviceMemory||4)<=2,MAX=low?44:92;
+  const fit=()=>{c.width=Math.ceil(innerWidth*S);c.height=Math.ceil(innerHeight*S)};fit();addEventListener('resize',fit);
+  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const spr=[0,1,2].map(()=>{const s=document.createElement('canvas');s.width=s.height=128;const g=s.getContext('2d');
+    for(let i=0;i<11;i++){const px=64+(rnd()-.5)*54,py=64+(rnd()-.5)*40,r=15+rnd()*22,gr=g.createRadialGradient(px,py,0,px,py,r);gr.addColorStop(0,'rgba(150,153,160,.15)');gr.addColorStop(1,'rgba(150,153,160,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)}return s});
+  const P=[];let dirty=false,n=0;
+  const emit=(px,py,vx,vy,o)=>{o=o||{};if(P.length>=MAX)P.shift();
+    P.push({x:px+(Math.random()-.5)*16,y:py+(Math.random()-.5)*16,vx:vx+(Math.random()-.5)*.5,vy:vy-.3-Math.random()*.45,r:(o.r||46)+Math.random()*30,g:(o.g||.8)+Math.random()*.6,t:0,m:(o.m||1900)+Math.random()*1500,a:o.a||.46,ro:Math.random()*6.28,vr:(Math.random()-.5)*.012,s:spr[n++%3]})};
+  const frame=(dt,dy)=>{
+    if(!P.length){if(dirty){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);dirty=false}return}
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);dirty=true;const k=dt/16.7;
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.t+=dt;const u=p.t/p.m;if(u>=1){P.splice(i,1);continue}
+      p.x+=p.vx*k;p.y+=p.vy*k-dy;p.vx*=.985;p.vy*=.993;p.r+=p.g*k;p.ro+=p.vr*k;
+      x.globalAlpha=p.a*Math.sin(Math.PI*Math.pow(u,.6));
+      x.setTransform(S,0,0,S,p.x*S,p.y*S);x.rotate(p.ro);x.scale(1.45,.8);x.drawImage(p.s,-p.r,-p.r,p.r*2,p.r*2)}
+    x.globalAlpha=1};
+  return{emit,frame};
+})();
+let sx=0,sy=0,acc=0;
+addEventListener('pointermove',e=>{
+  const dx=e.clientX-sx,dy=e.clientY-sy,d=Math.hypot(dx,dy);sx=e.clientX;sy=e.clientY;
+  if(d>140||!e.target.closest||!e.target.closest('[data-smoke]'))return;
+  acc+=d;while(acc>22){acc-=22;smoke.emit(e.clientX,e.clientY,clamp(dx,-18,18)*.1,clamp(dy,-18,18)*.1)}},{passive:true});
+addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('[data-smoke]'))return;sx=e.clientX;sy=e.clientY;
+  for(let i=0;i<8;i++)smoke.emit(e.clientX,e.clientY,(Math.random()-.5)*2.4,(Math.random()-.5)*2.4,{r:52,m:2000})},{passive:true});
+
+/* ---------- home: lamp, name spotlight, keywords, project rows ---------- */
+const glow=$('#glow'),nameIn=$('#nameIn');let gx=0,gy=0,tgx=0,tgy=0,lx=50,tlx=50;
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;tgx=nx*r.width*.5;tgy=ny*r.height*.35;tlx=(nx+.5)*100},{passive:true});
+hero.addEventListener('pointerleave',()=>{tgx=tgy=0;tlx=50});
+const kwOut=$('#kwOut'),kwT=[['Log into','email sign-up with a one-time code, plus Google sign-in. Every request is checked again on the server.'],['Pay through','Razorpay, with each payment verified on the server before a single token is credited.'],['Learn from','an AI tutor that answers from a student’s own notes and cites the passages it used.']];
+$$('.kw').forEach(k=>{const on=()=>{$$('.kw').forEach(o=>o.classList.toggle('on',o===k));const v=kwT[+k.dataset.k];kwOut.innerHTML='<b>'+v[0]+':</b> '+v[1]+' That is BrainBarter.'};
+  k.addEventListener('pointerenter',on);k.addEventListener('focus',on);k.addEventListener('click',on)});
+const setP=(p,open)=>{p.classList.toggle('open',open);const b=$('.ph',p),pin=$('.pin',p);b.setAttribute('aria-expanded',open?'true':'false');b.dataset.cur=open?'Close':'Open';open?pin.removeAttribute('inert'):pin.setAttribute('inert','');if(curEl.classList.contains('lab')&&b.matches(':hover'))curT.textContent=b.dataset.cur};
+$$('[data-acc]').forEach(g=>{const rows=$$('.proj',g);
+  rows.forEach(p=>$('.ph',p).addEventListener('click',()=>{const open=!p.classList.contains('open');rows.forEach(o=>{if(o!==p&&o.classList.contains('open'))setP(o,false)});setP(p,open);setTimeout(relayout,760)}));
+  if(rows[0])setP(rows[0],true)});
+
+/* ---------- about: torch photo and card deck (the sideways strip is on the Work page) ---------- */
+const torch=$('#torch');let tx=.5,ty=.36,ttx=.5,tty=.36,tr=150,ttr=150;
+if(fine){torch.addEventListener('pointermove',e=>{const r=torch.getBoundingClientRect();ttx=(e.clientX-r.left)/r.width;tty=(e.clientY-r.top)/r.height;ttr=Math.max(170,r.width*.46)},{passive:true});
+  torch.addEventListener('pointerleave',()=>{ttx=.5;tty=.36;ttr=150})}
+const torchStep=()=>{if(Math.abs(ttx-tx)+Math.abs(tty-ty)+Math.abs(ttr-tr)/300<.002)return;tx=lerp(tx,ttx,.14);ty=lerp(ty,tty,.14);tr=lerp(tr,ttr,.1);
+  torch.style.setProperty('--tx',(tx*100).toFixed(2)+'%');torch.style.setProperty('--ty',(ty*100).toFixed(2)+'%');torch.style.setProperty('--tr',tr.toFixed(1)+'px')};
+
+const deck=$('#deck'),facts=[
+  ['Studying','B.Tech in Computer Science and Engineering','Final year at GLA University, Mathura. Started in 2023.'],
+  ['Shipped','BrainBarter','A live learning marketplace with a RAG tutor and an agentic study planner.'],
+  ['Researching','Seeing in the dark','My final-year group project, on reading street scenes in low light.'],
+  ['Building','PlaceMate','A placement-preparation platform, in development right now.'],
+  ['Leading','Incubation and Innovation at GLA’s E-Cell','Vice President since May 2025, after heading data analysis there.'],
+  ['Learning','System design, LLM agents, cloud and DevOps','Alongside data structures and algorithms practice every day.'],
+  ['Looking for','A software engineering role','SDE (software development engineer), full-stack or GenAI.'],
+  ['Before college','SKD Academy','Class 12 there, and a place on the school football team.']];
+facts.forEach((f,i)=>{const c=document.createElement('div');c.className='card c'+(i%3);c.innerHTML=`<p class="k"><span>${f[0]}</span><span>${i+1} / ${facts.length}</span></p><div><p class="v serif">${f[1]}</p><p class="d">${f[2]}</p></div>`;deck.appendChild(c)});
+const cards=$$('.card',deck),rots=[0,2.2,-1.8,1.2];let order=cards.map((_,i)=>i);
+const lay=()=>{order.forEach((ci,pos)=>{const c=cards[ci],q=Math.min(pos,3);c.style.zIndex=20-pos;c.style.opacity=pos>3?0:1;c.style.transform=`translate(${q*15}px,${q*14}px) rotate(${rots[q]}deg) scale(${1-q*.035})`;c.setAttribute('aria-hidden',pos?'true':'false')});$('#dCount').textContent=(order[0]+1)+' / '+cards.length};
+let flying=false;
+const nextCard=dir=>{if(flying)return;flying=true;const c=cards[order[0]];c.style.transform=`translate(${dir*125}%,-6%) rotate(${dir*15}deg)`;c.style.opacity=0;setTimeout(()=>{order.push(order.shift());lay();flying=false},reduce?0:270)};
+const prevCard=()=>{if(flying)return;order.unshift(order.pop());const c=cards[order[0]];c.classList.add('drag');c.style.transform='translate(-125%,-6%) rotate(-15deg)';c.style.opacity=0;c.style.zIndex=30;void c.offsetWidth;c.classList.remove('drag');lay()};
+$('#dNext').addEventListener('click',()=>nextCard(1));$('#dPrev').addEventListener('click',prevCard);
+let dr=null;
+deck.addEventListener('pointerdown',e=>{const c=cards[order[0]];if(flying||!c.contains(e.target))return;dr={c,x:e.clientX,y:e.clientY,dx:0,on:false,id:e.pointerId}});
+addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;dr.dx=e.clientX-dr.x;const dy=e.clientY-dr.y;
+  if(!dr.on){if(Math.abs(dr.dx)<8)return;if(Math.abs(dy)>Math.abs(dr.dx)*1.2){dr=null;return}dr.on=true;dr.c.classList.add('drag');try{dr.c.setPointerCapture(dr.id)}catch(_){}}
+  dr.c.style.transform=`translate(${dr.dx}px,${dy*.3}px) rotate(${dr.dx/22}deg)`});
+const dragEnd=()=>{if(!dr)return;const d=dr;dr=null;if(!d.on)return;d.c.classList.remove('drag');Math.abs(d.dx)>90?nextCard(Math.sign(d.dx)):lay()};
+addEventListener('pointerup',dragEnd);addEventListener('pointercancel',dragEnd);
+lay();
+
+const strip=$('#strip');let sd=null;
+strip.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;sd={x:e.clientX,l:strip.scrollLeft};strip.classList.add('drag')});
+addEventListener('pointermove',e=>{if(sd)strip.scrollLeft=sd.l-(e.clientX-sd.x)});
+addEventListener('pointerup',()=>{if(sd){sd=null;strip.classList.remove('drag')}});
+
+/* ---------- work: feature explorer ---------- */
+const tabs=$$('#ex [role=tab]'),fs=$$('#ex .ex-f');
+const pick=(i,focus)=>{tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i?'true':'false');t.tabIndex=k===i?0:-1});fs.forEach((f,k)=>f.hidden=k!==i);if(focus)tabs[i].focus();relayout()};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((i+d+tabs.length)%tabs.length,true)}})});
+
+$$('.aic[data-pick]').forEach(b=>b.addEventListener('click',()=>{pick(+b.dataset.pick);toEl($('#ex'))}));
+$$('.aic').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left).toFixed(0)+'px');c.style.setProperty('--my',(e.clientY-r.top).toFixed(0)+'px')},{passive:true}));
+
+/* RAG stepper */
+const steps=[['Upload','A creator uploads study notes as a PDF.'],['Chunk','The server pulls out the text and splits it into overlapping 220-word chunks.'],['Embed','Gemini turns each chunk into a vector of 768 numbers, stored in Postgres with pgvector.'],['Retrieve','The question becomes a vector too, and cosine similarity finds the closest chunks.'],['Answer','Only those chunks go to Gemini, and the answer cites them.']];
+const rag=$('#rag'),nds=$$('.nd',rag);let si=0,ragI=null;
+const setStep=i=>{si=i;nds.forEach((n,k)=>{n.classList.toggle('on',k<=i);k===i?n.setAttribute('aria-current','step'):n.removeAttribute('aria-current')});$('#ragbar').style.width=`calc((100% - 18px) * ${i/4})`;$('#ragT').textContent=steps[i][0];$('#ragD').textContent=steps[i][1];rag.dataset.s=i};
+const ragStop=()=>{clearInterval(ragI);ragI=null},ragGo=()=>{if(ragI||reduce)return;ragI=setInterval(()=>setStep((si+1)%5),2600)};
+nds.forEach((n,i)=>n.addEventListener('click',()=>{setStep(i);ragStop();ragGo()}));
+if('IntersectionObserver'in window)new IntersectionObserver(es=>es[0].isIntersecting?ragGo():ragStop(),{threshold:.3}).observe(rag);
+setStep(0);
+
+/* payment check: a real HMAC-SHA256 with a sample key */
+(()=>{
+  const O=$('#pO'),Pp=$('#pP'),Sg=$('#pS'),Wl=$('#pW'),out=$('#pOut'),bPay=$('#pPay'),bTam=$('#pTam'),bRep=$('#pRep');
+  const enc=new TextEncoder(),hex=b=>[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
+  const rid=n=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';let s='';for(let i=0;i<n;i++)s+=a[Math.random()*a.length|0];return s};
+  let key=null,pay=null,wallet=0;const seenIds=new Set();
+  const hmac=async m=>{if(!key)key=await crypto.subtle.importKey('raw',enc.encode('sample_key_for_this_demo'),{name:'HMAC',hash:'SHA-256'},false,['sign']);return hex(await crypto.subtle.sign('HMAC',key,enc.encode(m)))};
+  const say=(cls,h)=>{out.className='dout '+cls;out.innerHTML=h};
+  const blocked=()=>say('bad','Your browser blocked the crypto API in this preview, so the demo can’t run here.');
+  const verify=async(o,p,sig)=>{const exp=await hmac(o+'|'+p);
+    if(exp!==sig)return say('bad','<b>Rejected.</b> The server recomputed the signature and it does not match. Nothing is credited; the wallet stays at '+wallet+' tokens.');
+    if(seenIds.has(p))return say('ok','<b>Ignored.</b> The signature is valid, but this payment_id is already recorded. The wallet stays at '+wallet+' tokens.');
+    seenIds.add(p);wallet+=50;Wl.textContent=wallet+' tokens';say('ok','<b>Verified.</b> The signatures match, so <code>credit_purchase()</code> adds 50 tokens and records this payment_id.')};
+  bPay.addEventListener('click',async()=>{try{const o='order_'+rid(14),p='pay_'+rid(14),s=await hmac(o+'|'+p);pay={o,p,s};O.textContent=o;Pp.textContent=p;Sg.textContent=s;bTam.disabled=bRep.disabled=false;await verify(o,p,s)}catch(e){blocked()}});
+  bTam.addEventListener('click',async()=>{if(!pay)return;try{const i=4+(Math.random()*24|0),ch=pay.s[i]==='a'?'b':'a',bad=pay.s.slice(0,i)+ch+pay.s.slice(i+1);Sg.innerHTML=bad.slice(0,i)+'<mark>'+ch+'</mark>'+bad.slice(i+1);await verify(pay.o,pay.p,bad)}catch(e){blocked()}});
+  bRep.addEventListener('click',async()=>{if(!pay)return;try{Sg.textContent=pay.s;await verify(pay.o,pay.p,pay.s)}catch(e){blocked()}});
+})();
+
+/* study planner: a simplified model of the check-in and re-plan logic */
+(()=>{
+  const box=$('#days'),out=$('#plOut'),T=['Keys and the ER model','Normal forms','SQL joins','Commit and rollback','Indexing','Full revision'],TODAY=4;
+  const lbl={pending:'Pending',done:'Done',partial:'Partial',skipped:'Skipped'},cyc=['pending','done','partial','skipped'];
+  let st,tp,moved;
+  const draw=note=>{box.innerHTML='';
+    st.forEach((s,i)=>{const d=i+1,over=d<TODAY&&s==='pending',tag=moved[i]?'Moved':over?'Overdue':lbl[s];
+      const b=document.createElement('button');b.type='button';b.className='day'+(d===TODAY?' today':'')+(over?' over':'');b.dataset.s=s;
+      b.innerHTML=`<b>Day ${d}${d===TODAY?' · today':''}</b><span>${tp[i]}</span><i>${tag}</i>`;
+      b.setAttribute('aria-label',`Day ${d}: ${tp[i]}. ${tag}. Press to change.`);
+      b.addEventListener('click',()=>{st[i]=cyc[(cyc.indexOf(st[i])+1)%4];moved[i]=false;draw();box.children[i].focus()});box.appendChild(b)});
+    const done=st.filter(s=>s==='done').length;let streak=0;for(const s of st){if(s==='done')streak++;else break}
+    let run=0,behind=false;for(let i=0;i<TODAY-1;i++){if(st[i]==='pending'){if(++run>=2)behind=true}else run=0}
+    out.className='dout '+(behind?'bad':'ok');
+    out.innerHTML=note||(`<b>${done} of 6 days done</b> · streak ${streak} · `+(behind?'<b>behind:</b> two overdue days in a row are still pending. Time to re-plan.':'on track.'))};
+  const init=()=>{st=['done','done','pending','pending','pending','pending'];tp=T.slice();moved=T.map(()=>false);draw()};
+  $('#plRe').addEventListener('click',()=>{const carry=[];
+    for(let i=0;i<TODAY-1;i++)if(st[i]!=='done'&&!moved[i]){carry.push(T[i]);moved[i]=true;if(st[i]==='pending')st[i]='skipped'}
+    if(!carry.length){draw('<b>Nothing to move.</b> Every earlier day is either done or already re-planned.');return}
+    const all=carry.slice();for(let i=TODAY-1;i<6;i++)all.push(...tp[i].split(' + '));
+    const n=6-TODAY+1;for(let k=0;k<n;k++)tp[TODAY-1+k]=all.slice(Math.floor(k*all.length/n),Math.floor((k+1)*all.length/n)).join(' + ');
+    draw(`<b>Re-planned.</b> ${carry.length} unfinished topic${carry.length>1?'s':''} moved into days 4 to 6. Finished days were not touched. In the real app, Gemini writes the new plan.`)});
+  $('#plReset').addEventListener('click',init);init();
+})();
+
+/* night scene: an illustration, drawn on a canvas */
+const night=$('#night'),nr=$('#nightR'),hdl=$('#hdl');let lvl=3,sceneA=null,sceneM=null,sceneW=0,sceneH=0;
+const dark=[0,.5,.68,.8,.9],grain=[0,220,440,660,880];
+const pal={sky:'#4682b4',building:'#464646',road:'#804080',walk:'#f423e8',car:'#00008e',person:'#dc143c',veg:'#6b8e23',pole:'#999999'};
+const rr=(x,X,Y,W,H,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,W,H,r):x.rect(X,Y,W,H);x.fill()};
+function scene(c,W,H,mask){
+  const x=c.getContext('2d'),col=(k,base)=>mask?pal[k]:base;
+  x.fillStyle=col('sky','#6f8fb0');x.fillRect(0,0,W,H*.55);
+  [[0,.18,.2],[.17,.08,.16],[.31,.26,.22],[.52,.14,.18],[.68,.22,.2],[.86,.12,.16]].forEach(([bx,by,bw])=>{
+    x.fillStyle=col('building','#8a847c');x.fillRect(bx*W,by*H,bw*W,H*.6-by*H);
+    if(!mask){x.fillStyle='#c9c1b2';for(let i=0;i<6;i++)for(let j=0;j<4;j++)x.fillRect(bx*W+10+j*(bw*W-20)/4,by*H+12+i*H*.06,(bw*W-20)/4-8,H*.028)}});
+  x.fillStyle=col('veg','#5d7a3a');[[.1,.55],[.62,.55]].forEach(([tx2,ty2])=>{x.beginPath();x.arc(tx2*W,ty2*H-H*.07,H*.09,0,7);x.fill()});
+  x.fillStyle=col('walk','#b9b2a6');x.fillRect(0,H*.58,W,H*.08);
+  x.fillStyle=col('road','#55525a');x.fillRect(0,H*.66,W,H*.34);
+  if(!mask){x.fillStyle='#e8e2d4';for(let i=0;i<8;i++)x.fillRect(i*W/7.5,H*.82,W/16,5)}
+  x.fillStyle=col('pole','#6a6660');x.fillRect(W*.47,H*.2,5,H*.42);
+  x.fillStyle=col('car','#2d4f8a');rr(x,W*.22,H*.66,W*.24,H*.12,8);rr(x,W*.26,H*.6,W*.14,H*.08,8);
+  if(!mask){x.fillStyle='#16161a';x.beginPath();x.arc(W*.27,H*.79,H*.035,0,7);x.arc(W*.41,H*.79,H*.035,0,7);x.fill()}
+  x.fillStyle=col('person','#b35a3c');x.beginPath();x.arc(W*.72,H*.5,H*.028,0,7);x.fill();x.fillRect(W*.72-H*.022,H*.52,H*.044,H*.12);
+}
+function drawNight(){
+  const W=night.clientWidth,H=night.clientHeight;if(W<2||H<2)return;
+  const d=Math.min(window.devicePixelRatio||1,1.5);
+  night.width=Math.round(W*d);night.height=Math.round(H*d);
+  const x=night.getContext('2d');x.setTransform(d,0,0,d,0,0);
+  if(W!==sceneW||H!==sceneH){sceneW=W;sceneH=H;sceneA=document.createElement('canvas');sceneA.width=W;sceneA.height=H;scene(sceneA,W,H,false);sceneM=document.createElement('canvas');sceneM.width=W;sceneM.height=H;scene(sceneM,W,H,true)}
+  const s=nr.value/100*W;
+  x.drawImage(sceneA,0,0);x.globalAlpha=.55;x.drawImage(sceneM,0,0);x.globalAlpha=1;
+  x.save();x.beginPath();x.rect(0,0,s,H);x.clip();x.drawImage(sceneA,0,0);x.fillStyle=`rgba(3,4,10,${dark[lvl]})`;x.fillRect(0,0,W,H);
+  let sdd=7;for(let i=0;i<grain[lvl];i++){sdd=sdd*16807%2147483647;const px=sdd%1000/1000*s;sdd=sdd*16807%2147483647;const py=sdd%1000/1000*H;x.fillStyle=`rgba(255,255,255,${(sdd%80)/1000})`;x.fillRect(px,py,1.5,1.5)}
+  if(lvl){x.fillStyle='rgba(255,210,140,.35)';x.beginPath();x.arc(W*.47+2,H*.2,H*.07,0,7);x.fill()}
+  x.restore();hdl.style.left=s+'px';
+}
+nr.addEventListener('input',drawNight);
+if('ResizeObserver'in window)new ResizeObserver(drawNight).observe(night);else addEventListener('resize',drawNight);
+$$('#lv button').forEach((b,i)=>b.addEventListener('click',()=>{lvl=i;$$('#lv button').forEach((o,k)=>o.setAttribute('aria-pressed',k===i?'true':'false'));drawNight()}));
+onShow.work=()=>requestAnimationFrame(drawNight);
+
+const M={tech:[
+  'ACDC night: 400 training images for tuning and 106 validation images for the headline numbers. Cityscapes validation (500 images), darkened to five levels, L0 to L4, with gamma darkening and Poisson–Gaussian noise.',
+  'Gamma correction, histogram equalization, CLAHE (contrast-limited adaptive histogram equalization), gamma plus CLAHE, and adaptive gamma. An adaptive selector, rule-based and a small decision tree, can also choose no enhancement.',
+  'SegFormer-B0 as the main model, with SegFormer-B2 and Mask2Former as checks. All are pretrained and none is retrained.',
+  'IoU (intersection over union), mIoU, Dice and pixel accuracy, with bootstrap confidence intervals and a Wilcoxon test. CPU time per image is measured too.'],
+ plain:[
+  'Real night-time street photos, plus daytime street photos that we darken ourselves in five steps, so we control exactly how dark it gets.',
+  'Five classic ways to brighten a photo and bring back its contrast. A small chooser picks one for each image, or decides the photo is better left alone.',
+  'Models that already know how to label streets in daylight. We teach them nothing new; we only change the picture they are shown.',
+  'How much of each object the model labels correctly, checked with statistics so a lucky result doesn’t count as a win, and how long each fix takes on an ordinary processor.']};
+const mg=$('#mgrid'),mps=$$('.mc p',mg);
+const setM=(k,now)=>{$('#mTech').setAttribute('aria-pressed',k==='tech'?'true':'false');$('#mPlain').setAttribute('aria-pressed',k==='plain'?'true':'false');
+  const put=()=>{mps.forEach((p,i)=>p.textContent=M[k][i]);mg.classList.remove('sw');relayout()};if(now||reduce)return put();mg.classList.add('sw');setTimeout(put,240)};
+$('#mTech').addEventListener('click',()=>setM('tech'));$('#mPlain').addEventListener('click',()=>setM('plain'));setM('tech',true);
+
+/* toolbox */
+const skills=[
+ ['Frontend',[['React 19','bb','the whole BrainBarter interface'],['Vite','bb','builds and serves the BrainBarter frontend'],['Zustand','bb','sign-in and theme state in BrainBarter'],['Tailwind CSS','bb','all of BrainBarter’s styling, including dark mode'],['React Router','bb','pages and protected routes in BrainBarter']]],
+ ['Backend',[['Node.js and Express','bb','the BrainBarter API server'],['REST APIs','bb','every call between BrainBarter’s frontend and server'],['JWT and OAuth 2.0','bb','token checks on every endpoint, and Google sign-in'],['Razorpay','bb','token purchases in BrainBarter'],['SendGrid','bb','one-time codes and password-reset email']]],
+ ['Data',[['PostgreSQL on Supabase','bb','BrainBarter’s database, sign-in and file storage'],['Row-Level Security','bb','keeps token balances and roles from being edited'],['pgvector','bb','stores the embeddings the AI tutor searches'],['Python','ll','all the experiments in Seeing in the dark']]],
+ ['AI and vision',[['Gemini API','bb','the tutor and the study planner in BrainBarter'],['RAG pipelines','bb','how the tutor answers from a student’s notes'],['Agentic planning','bb','the study planner that re-plans the remaining days'],['SegFormer','ll','the main model tested in Seeing in the dark'],['CLAHE and gamma','ll','two of the image fixes compared in Seeing in the dark']]]];
+const pname={bb:'BrainBarter',ll:'Seeing in the dark'},groups=$('#groups'),used=$('#used'),legend=$$('#legend button');
+groups.innerHTML=skills.map(([g,list])=>`<div><h3>${g}</h3>${list.map(([s,p,n])=>`<button class="sk" data-p="${p}" data-n="${n}">${s}</button>`).join('')}</div>`).join('');
+const sks=$$('.sk',groups);
+const clearT=()=>{groups.classList.remove('pick');sks.forEach(o=>o.classList.remove('hit'));legend.forEach(l=>l.setAttribute('aria-pressed','false'));used.innerHTML='&nbsp;'};
+sks.forEach(b=>{const on=()=>{groups.classList.add('pick');sks.forEach(o=>o.classList.toggle('hit',o===b));legend.forEach(l=>l.setAttribute('aria-pressed',l.dataset.p===b.dataset.p?'true':'false'));used.textContent=b.textContent+': '+b.dataset.n+'.'};
+  b.addEventListener('pointerenter',on);b.addEventListener('focus',on);b.addEventListener('click',on)});
+legend.forEach(l=>{const on=()=>{groups.classList.add('pick');let n=0;sks.forEach(o=>{const h=o.dataset.p===l.dataset.p;o.classList.toggle('hit',h);if(h)n++});legend.forEach(o=>o.setAttribute('aria-pressed',o===l?'true':'false'));used.textContent=pname[l.dataset.p]+' uses '+n+' of these.'};
+  l.addEventListener('pointerenter',on);l.addEventListener('focus',on);l.addEventListener('click',on)});
+$('#c-tools').addEventListener('pointerleave',clearT);
+
+/* ---------- contact: message composer ---------- */
+const drafts=[
+ ['A full-time role',"Hi Abhay,\n\nI'm hiring for [role] at [company]. I saw BrainBarter on your site and would like to talk. Are you free for a call this week?"],
+ ['A project',"Hi Abhay,\n\nI have a project in mind: [one line about it]. I'd like your help building it. Can we talk it through?"],
+ ['Just hello',"Hi Abhay,\n\nI came across your site and wanted to say hello."]];
+const mBody=$('#mBody'),mName=$('#mName'),mErr=$('#mErr'),chipEls=$$('#chips button');let topic=-1,dirty=false,typing=null,armed=-1;
+mBody.addEventListener('input',()=>{dirty=true;mErr.textContent='';if(typing){clearInterval(typing);typing=null}});
+chipEls.forEach((b,i)=>b.addEventListener('click',()=>{
+  if(dirty&&mBody.value.trim()&&armed!==i){armed=i;mErr.textContent='This replaces what you wrote. Press “'+drafts[i][0]+'” again to confirm.';return}
+  armed=-1;mErr.textContent='';topic=i;dirty=false;chipEls.forEach((o,k)=>o.setAttribute('aria-pressed',k===i?'true':'false'));
+  const txt=drafts[i][1];clearInterval(typing);typing=null;
+  if(reduce){mBody.value=txt;return}
+  let n=0;mBody.value='';typing=setInterval(()=>{n+=3;mBody.value=txt.slice(0,n);if(n>=txt.length){clearInterval(typing);typing=null}},16)}));
+const fullMsg=()=>{const n=mName.value.trim();return mBody.value.trim()+(n?'\n\n'+n:'')};
+const need=()=>{if(mBody.value.trim())return true;mErr.textContent='Write a message first, or pick a topic to start one.';mBody.focus();return false};
+$('#mCopy').addEventListener('click',()=>{if(!need())return;copyText(fullMsg()).then(ok=>toast(ok?'Message copied':'Copy was blocked here. Select the text and copy it by hand.'))});
+$('#mMail').addEventListener('click',e=>{if(!need()){e.preventDefault();return}e.currentTarget.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(topic>=0?drafts[topic][0]:'Hello from your site')+'&body='+encodeURIComponent(fullMsg())});
+
+/* ---------- one animation loop ---------- */
+let last=performance.now(),lastSY=scrollY,amb=0;
+function frame(now){
+  const dt=Math.min(50,now-last);last=now;
+  if(lenis)lenis.raf(now);
+  if(!document.hidden){
+    const y=scrollY,dy=y-lastSY;lastSY=y;
+    if(fine&&seen){cx=lerp(cx,mx,.22);cy=lerp(cy,my,.22);curEl.style.transform=`translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`}
+    if(cur==='home'&&y<hero.offsetHeight){
+      gx=lerp(gx,tgx,.06);gy=lerp(gy,tgy,.06);lx=lerp(lx,tlx,.08);
+      glow.style.transform=`translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0)`;nameIn.style.setProperty('--lx',lx.toFixed(2)+'%');
+      amb+=dt;if(amb>230&&!busy){amb=0;const r=hero.getBoundingClientRect();smoke.emit(r.left+r.width*(.28+Math.random()*.44),r.bottom-r.height*(.06+Math.random()*.34),(Math.random()-.5)*.8,-.35,{r:80,g:1,m:3600,a:.5})}
+    }
+    if(cur==='about')torchStep();
+    smoke.frame(dt,dy);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- start ---------- */
+const loader=$('#loader'),pct=$('#pct');
+show(routeOf());
+const start=()=>{enter();if(cur==='home'&&!reduce)setTimeout(()=>{brand.classList.add('open');setTimeout(()=>brand.classList.remove('open'),2000)},1500)};
+(()=>{
+  const img=$('.sil img');let ready=false;const done=()=>{ready=true};
+  if(img.complete)done();else{img.addEventListener('load',done);img.addEventListener('error',done)}
+  setTimeout(done,3500);
+  if(reduce){loader.classList.add('gone');start();return}
+  let p=0,opened=false;const t0=performance.now();
+  const open=()=>{opened=true;pct.textContent='100%';const R=Math.hypot(innerWidth,innerHeight)*.75;tween(950,k=>loader.style.setProperty('--r',(k*R).toFixed(1)+'px'),eio,()=>loader.classList.add('gone'));setTimeout(start,260)};
+  (function step(now){const el=now-t0,target=ready?100:Math.min(88,el/14);p+=(target-p)*.12;pct.textContent=Math.round(p)+'%';if(p>99.3&&el>850&&!opened)open();else requestAnimationFrame(step)})(t0);
+})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+/* Design tokens, copied exactly from prototype/parts/00-head.html. Change colours and easing here only.
+   night = page background, paper = reading sections, warm = the one accent colour (the "lamp"). */
+:root {
+  --night: #0c0c0d;
+  --paper: #efebe5;
+  --warm: #d9b48a;
+  --mute: #a39d95;
+  --ink2: #4b4741;
+  --ink3: #6a655e;
+  --line: #cdc7bd;
+  --dline: #2a2826;
+  /* --e starts and stops firmly (fills, wipes, accordions); --eo settles softly (reveals, cards). */
+  --e: cubic-bezier(.76, 0, .24, 1);
+  --eo: cubic-bezier(.22, 1, .36, 1);
+  color-scheme: dark;
+}

@@ -1,5 +1,6 @@
 import Closing from '../components/home/Closing.jsx';
 import Hero from '../components/home/Hero.jsx';
+import SkillsMarquee from '../components/home/SkillsMarquee.jsx';
 import Statement from '../components/home/Statement.jsx';
 import WorkRows from '../components/home/WorkRows.jsx';
 import Page from '../components/shared/Page.jsx';
@@ -11,6 +12,7 @@ export default function Home() {
       <Hero />
       <Statement />
       <WorkRows />
+      <SkillsMarquee />
       <Closing />
     </Page>
   );

@@ -13,7 +13,8 @@ export const site = {
     name: 'Abhay Kumar Dwivedi',
     initials: 'AKD',
     firstName: 'Abhay',
-    role: ['Full-stack and', 'GenAI engineer'], // two lines in the hero
+    title: 'Software Engineer', // used in search results, the share card and the structured data
+    role: ['Software engineer,', 'building with GenAI'], // two lines in the hero
     city: 'Mathura, India',
     timeZone: 'Asia/Kolkata', // used for the small live clock (hero and footer only)
     photoAlt: 'Abhay Kumar Dwivedi, arms crossed, in a navy shirt',
@@ -69,9 +70,16 @@ export const site = {
       intro: 'Open a row for the short version. The full story of each project is on the Work page.',
       // The rows themselves are built from projects[] below (the "home" part of each project).
     },
+    // A dark band of the tools from the Toolbox (on the Work page), in two rows drifting in opposite directions.
+    skills: {
+      label: 'Tools I build with',
+      link: { label: 'Where I used each one', to: '/work#toolbox' },
+    },
     closing: {
       label: 'Contact',
       heading: ['Have a role in mind?', "Let's talk."], // second line is italic and warm
+      // Under the heading. Signed off with the signature, like the end of a letter.
+      text: "I'm always up for a conversation about a new project, an idea that's still taking shape, or a team I could help build something worthwhile.",
       cta: { label: 'Write to me', to: '/contact' },
     },
   },
@@ -412,7 +420,7 @@ export const site = {
   about: {
     label: 'About',
     heading: ["Hello, I'm ", 'Abhay.'], // second part italic and warm
-    lead: "I'm a final-year computer science student at GLA University, Mathura. I build full-stack web apps and the AI features inside them.",
+    lead: "I'm a software engineer and a final-year computer science student at GLA University, Mathura. I build web apps end to end, and the AI features inside them.",
     body: [
       'I like the parts of a product people never see but always depend on: search that finds the right passage, payments that never credit twice, and data only its owner can read. My rule for everything I build is simple: I should be able to explain every line of it.',
       "Outside the code I manage client projects at PrimeCraft Media, lead incubation and innovation at GLA's Entrepreneurship Cell, and look after the finances of TEDxGLAU.",
@@ -483,7 +491,7 @@ export const site = {
     label: 'Contact',
     heading: ["Let's ", 'talk.'], // second part italic and warm
     // No time and no location on this page. Abhay asked for that.
-    lead: "I'm open to software engineering, full-stack and GenAI roles. I'm also happy to hear about a good project, or to collaborate on an idea you're building.",
+    lead: "I'm open to software engineering roles, especially full-stack and GenAI work. And I'm always happy to talk about a new project, an idea that's still taking shape, or a chance to be part of something you're building.",
     composer: {
       heading: 'Start the message here.',
       intro: "Pick what it's about and I'll draft the first lines. Edit them, then send from your own email app.",
@@ -580,9 +588,9 @@ export const site = {
     // SAMPLE: the address the site lives at. Replace it after the first deploy (or after adding a custom domain).
     // The canonical link, the share-image tags, sitemap.xml and robots.txt are all built from this one line.
     url: 'https://akd-portfolio.vercel.app',
-    shareImageAlt: 'Abhay Kumar Dwivedi, full-stack and GenAI engineer',
+    shareImageAlt: 'Abhay Kumar Dwivedi, software engineer',
     title: 'Abhay Kumar Dwivedi',
-    description: 'Abhay Kumar Dwivedi is a final-year computer science student at GLA University who builds full-stack web apps and GenAI features. See BrainBarter, his research on low-light segmentation and what he is building next.',
+    description: 'Abhay Kumar Dwivedi is a software engineer and final-year computer science student at GLA University who builds full-stack web apps and GenAI features. See BrainBarter, his research on low-light segmentation and what he is building next.',
     pageTitles: { '/': 'Abhay Kumar Dwivedi', '/about': 'About · Abhay Kumar Dwivedi', '/work': 'Work · Abhay Kumar Dwivedi', '/contact': 'Contact · Abhay Kumar Dwivedi' },
   },
 };

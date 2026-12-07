@@ -4,8 +4,8 @@ Lighthouse 13.7.0, phone profile (simulated mid-range phone on a slow 4G connect
 
 | Page | Performance | Accessibility | Best Practices | SEO | Largest Contentful Paint | Total Blocking Time | Layout shift |
 |---|---|---|---|---|---|---|---|
-| `/` | 98 | 100 | 100 | 100 | 0.8 s | 120 ms | 0 |
-| `/about` | 95 | 100 | 100 | 100 | 2.9 s | 40 ms | 0 |
+| `/` | 98 | 100 | 100 | 100 | 0.8 s | 140 ms | 0 |
+| `/about` | 94 | 100 | 100 | 100 | 3.0 s | 40 ms | 0 |
 | `/work` | 97 | 100 | 100 | 100 | 2.6 s | 50 ms | 0 |
 | `/contact` | 99 | 100 | 100 | 100 | 2.2 s | 30 ms | 0 |
 

@@ -49,7 +49,15 @@ The share image `public/og.jpg` (1200 × 630) is made from `assets-source/abhay-
 node scripts/make-og.mjs   # needs Google Chrome installed; set CHROME=/path/to/chrome if it is not found
 ```
 
-Re-run it only if the photo, the name or the role changes. The favicon is `public/favicon.svg`.
+Re-run it only if the photo, the name or the title changes. The favicon is `public/favicon.svg`.
+
+The site's photos in `public/images/` are made by:
+
+```bash
+node scripts/make-photos.mjs   # also needs Chrome
+```
+
+It starts from `assets-source/abhay-original-2x.jpg` (the studio photo upscaled 2× with Magnific) and the cut-out's outline in `assets-source/abhay-cutout-master.png`. It removes the stray hair, cleans the cut-out's edge, and writes the sizes the pages ask for. Run `make-og.mjs` after it.
 
 ## Quality reports
 

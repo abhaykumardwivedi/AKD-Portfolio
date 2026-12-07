@@ -2,6 +2,7 @@ import { site } from '../../content/site.js';
 import TransitionLink from '../frame/TransitionLink.jsx';
 import { CopyButton } from '../shared/Button.jsx';
 import { headingParts, Words } from '../shared/Reveal.jsx';
+import Signature from '../shared/Signature.jsx';
 import SocialLinks from './SocialLinks.jsx';
 
 const { closing } = site.home;
@@ -17,6 +18,9 @@ export default function Closing() {
         <h2 className="big serif" data-rv="w">
           <Words parts={headingParts(closing.heading)} />
         </h2>
+        <p className="cl-text" data-rv style={{ '--d': '.2s' }}>
+          {closing.text}
+        </p>
         <div className="cl-row" data-rv style={{ '--d': '.3s' }}>
           <TransitionLink to={closing.cta.to} className="btn" data-cur={site.cursorLabels.write}>
             {closing.cta.label} <span aria-hidden="true">↗</span>
@@ -26,6 +30,7 @@ export default function Closing() {
           </CopyButton>
         </div>
         <SocialLinks />
+        <Signature className="sig-close" delay={0.5} />
       </div>
     </section>
   );

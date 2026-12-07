@@ -1,5 +1,6 @@
 import { site } from '../../content/site.js';
 import { headingParts, Words } from '../shared/Reveal.jsx';
+import Signature from '../shared/Signature.jsx';
 import TorchPhoto from './TorchPhoto.jsx';
 
 const { about } = site;
@@ -24,6 +25,7 @@ export default function AboutHero() {
               {text}
             </p>
           ))}
+          <Signature className="sig-about" delay={0.9} />
         </div>
         <TorchPhoto />
       </div>

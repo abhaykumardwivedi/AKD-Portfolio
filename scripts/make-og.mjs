@@ -58,7 +58,7 @@ p{font:400 30px 'Inter';color:#a39d95;margin-top:28px;letter-spacing:-.01em}
 </style></head><body>
 <div class="glow"></div>
 <img class="photo" src="${photo}" alt="">
-<div class="text"><div class="mark">${site.person.initials}</div><h1>${site.person.name}</h1><p>${site.person.role.join(' ')}</p></div>
+<div class="text"><div class="mark">${site.person.initials}</div><h1>${site.person.name}</h1><p>${site.person.title}</p></div>
 </body></html>`;
 
 const work = mkdtempSync(join(tmpdir(), 'akd-og-'));

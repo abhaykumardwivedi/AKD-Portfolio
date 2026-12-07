@@ -32,7 +32,7 @@ const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').rep
 // crawlers never run JavaScript, so the tags must already be in the HTML file.
 function seoFiles() {
   const base = site.seo.url.replace(/\/$/, '');
-  const jobTitle = site.person.role.join(' ');
+  const jobTitle = site.person.title;
   const image = `${base}/og.jpg`;
 
   // JSON-LD is a small block of structured data that tells search engines "this page is about this person".

@@ -1,4 +1,4 @@
-// Light grey smoke that follows the pointer over dark sections. Ported from the prototype.
+// Gunpowder-silver smoke that follows the pointer over dark sections. Ported from the prototype.
 // Why it is cheap:
 //   1. The canvas is drawn at half size (S = 0.5) and stretched by CSS. Fewer pixels, and the stretch blurs it for free.
 //   2. Each puff is one of three small pictures (sprites) drawn once at start-up, then stamped, not re-drawn blob by blob.
@@ -6,7 +6,10 @@
 //   4. When no puff is alive, the frame does nothing at all.
 
 const S = 0.5;
-const GREY = '150,153,160'; // gunpowder grey. The smoke never takes the colour of what is behind it.
+// Gunpowder silver: a darker grey with a cool, steel-blue tint (#7a808b). Overlapping puffs can never be
+// brighter than this colour, so even thick smoke reads as silver, not white, on the near-black page.
+// The smoke never takes the colour of what is behind it.
+const GREY = '122,128,139';
 
 export function createSmoke(canvas) {
   const ctx = canvas.getContext('2d');

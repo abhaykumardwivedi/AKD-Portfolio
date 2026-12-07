@@ -11,7 +11,7 @@
       if ((location.pathname.replace(/\/+$/, '') || '/') === '/') {
         const l = document.createElement('link');
         l.rel = 'preload'; l.as = 'image'; l.href = '/images/abhay.webp'; l.fetchPriority = 'high';
-        l.imageSrcset = '/images/abhay-sm.webp 623w, /images/abhay.webp 1118w';
+        l.imageSrcset = '/images/abhay-sm.webp 800w, /images/abhay-md.webp 1400w, /images/abhay.webp 2236w';
         l.imageSizes = '(max-width:760px) 45vh, 52vh';
         document.head.appendChild(l);
       }

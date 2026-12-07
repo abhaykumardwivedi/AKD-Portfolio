@@ -4,6 +4,9 @@ import { finePointer, lerp } from '../../lib/env.js';
 import { subscribe } from '../../lib/ticker.js';
 
 const { photo } = site.about;
+// How wide the photo is drawn (see about.css): up to 420px on phones, about a third of the page on wider screens.
+// The browser uses this to pick the 800px or the 1400px file.
+const SIZES = '(max-width:820px) min(420px, 90vw), 34vw';
 
 // Two copies of the same photo stacked. The lower one is grey and dim; the upper one is in colour,
 // masked by a soft circle (see about.css). At rest the circle (150px) sits on the face.
@@ -50,8 +53,8 @@ export default function TorchPhoto() {
   return (
     <figure className="torch" ref={ref} data-rv style={{ '--d': '.2s' }} data-cur={site.cursorLabels.light}>
       {/* The dim copy is decoration, so it has empty alt text; the lit copy carries the description. */}
-      <img className="t-dim" src={photo.src} alt="" width="960" height="1200" loading="lazy" decoding="async" />
-      <img className="t-lit" src={photo.src} alt={photo.alt} width="960" height="1200" loading="lazy" decoding="async" />
+      <img className="t-dim" src={photo.src} srcSet={photo.srcSet} sizes={SIZES} alt="" width="1400" height="1750" loading="lazy" decoding="async" />
+      <img className="t-lit" src={photo.src} srcSet={photo.srcSet} sizes={SIZES} alt={photo.alt} width="1400" height="1750" loading="lazy" decoding="async" />
       <figcaption>{photo.caption}</figcaption>
     </figure>
   );

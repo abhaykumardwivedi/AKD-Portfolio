@@ -36,7 +36,8 @@ const CHROME =
 if (!CHROME) throw new Error('Chrome was not found. Set the CHROME environment variable to its path.');
 
 const file = (p) => pathToFileURL(join(root, p)).href;
-const photo = file('assets-source/abhay-cutout-master.png');
+// The cleaned, upscaled cut-out made by scripts/make-photos.mjs (run that first if the photo changes).
+const photo = file('public/images/abhay.webp');
 const serif = file('node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2');
 const sans = file('node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2');
 
@@ -49,7 +50,7 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:#0c0c0d}
 /* A soft warm glow behind the photo, like the hero's lamp. */
 .glow{position:absolute;right:-60px;bottom:-200px;width:760px;height:760px;border-radius:50%;
   background:radial-gradient(closest-side,rgba(217,180,138,.22),rgba(217,180,138,0))}
-.photo{position:absolute;right:40px;bottom:0;height:600px;width:auto}
+.photo{position:absolute;right:70px;bottom:0;height:610px;width:auto}
 .text{position:absolute;left:72px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center}
 .mark{font:400 22px 'Instrument Serif';color:#a39d95;letter-spacing:.02em;margin-bottom:28px}
 h1{font:400 96px/0.98 'Instrument Serif';color:#efebe5;letter-spacing:-.01em}

@@ -92,11 +92,11 @@ export default function Hero() {
         <img
           ref={imgRef}
           src="/images/abhay.webp"
-          srcSet="/images/abhay-sm.webp 623w, /images/abhay.webp 1118w"
+          srcSet="/images/abhay-sm.webp 800w, /images/abhay-md.webp 1400w, /images/abhay.webp 2236w"
           sizes="(max-width:760px) 45vh, 52vh"
           alt={person.photoAlt}
-          width="1118"
-          height="1794"
+          width="2236"
+          height="3588"
           fetchPriority="high"
           decoding="async"
         />

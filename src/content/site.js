@@ -21,7 +21,7 @@ export const site = {
   },
 
   links: {
-    email: 'abhay@example.com', // SAMPLE: replace with the real address
+    email: 'abhaykumardwivedi11@gmail.com',
     github: 'https://github.com/abhaykumardwivedi',
     linkedin: 'https://www.linkedin.com/in/abhay-kumar-dwivedi-9a6ba7295/',
     linkedinLabel: 'in/abhay-kumar-dwivedi',
@@ -417,7 +417,7 @@ export const site = {
       'I like the parts of a product people never see but always depend on: search that finds the right passage, payments that never credit twice, and data only its owner can read. My rule for everything I build is simple: I should be able to explain every line of it.',
       "Outside the code I manage client projects at PrimeCraft Media, lead incubation and innovation at GLA's Entrepreneurship Cell, and look after the finances of TEDxGLAU.",
     ],
-    photo: { src: '/images/abhay-about.webp', alt: 'Abhay Kumar Dwivedi in a navy shirt, in a photo studio', caption: 'Move the light.' },
+    photo: { src: '/images/abhay-about.webp', srcSet: '/images/abhay-about-sm.webp 800w, /images/abhay-about.webp 1400w', alt: 'Abhay Kumar Dwivedi in a navy shirt, in a photo studio', caption: 'Move the light.' },
     deck: {
       heading: 'A few facts, one card at a time.',
       hint: 'Drag the top card away, or use the arrows.',

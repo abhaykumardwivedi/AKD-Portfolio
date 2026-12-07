@@ -117,7 +117,7 @@ fig.style.setProperty('--tx', (x * 100).toFixed(2) + '%');
 
 ## 4. The smoke, and why it is cheap
 
-**What it does.** Light grey smoke follows the pointer over the dark sections. There is one full-screen `<canvas>` behind the pages. Dark sections have no background, so the smoke shows through them. Paper sections have a solid background, so they hide it.
+**What it does.** Gunpowder-silver smoke follows the pointer over the dark sections. There is one full-screen `<canvas>` behind the pages. Dark sections have no background, so the smoke shows through them. Paper sections have a solid background, so they hide it.
 
 It stays cheap in four ways:
 
